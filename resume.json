@@ -1,9 +1,8 @@
 {
   "name": "Azmin Hassan",
-  "title": "Computer Science Undergraduate & Software Developer",
+  "title": "Computer Science Undergraduate",
   "photo": "assets/pic04.png",
   "searchDescription": "Portfolio of Azmin Hassan — Backend-focused Computer Science undergraduate at UMT with growing interests in Cloud Computing, Networking, and DevOps.",
-
   "contact": {
     "email": "aezmine@gmail.com",
     "phone": "+60-1139018046",
@@ -12,24 +11,108 @@
     "website": "minazmin.my",
     "location": "Pahang, Malaysia"
   },
-
   "intro": "Backend-focused Computer Science undergraduate at Universiti Malaysia Terengganu with growing interests in **Cloud Computing, Networking, and DevOps**. Currently building practical experience in IT infrastructure, network troubleshooting, server environments, and system deployment, while continuing to develop knowledge in web development, databases, and software engineering. Proactive and adaptable learner seeking opportunities to gain hands-on experience and contribute to real-world cloud, network, and infrastructure projects.",
-
   "summary": "Computer Science undergraduate at Universiti Malaysia Terengganu with hands-on experience in backend development, web technologies, and relational databases, alongside growing practical exposure to IT infrastructure and networking. Currently developing expertise and pursuing a career path in **Cloud Computing, Networking, and DevOps**. Fast learner with the ability to adapt to new technologies and fast-paced technical environments, with a strong focus on continuous improvement and practical problem-solving. Seeking opportunities to contribute to real-world cloud, network, infrastructure, and software projects.",
-
-  "highlightSkills": ["Java", "MySQL"],
-  "skills": [
-    { "group": "Programming", "items": ["Java", "JavaScript", "HTML5", "CSS3", "Python (Basic)"] },
-    { "group": "Web Technologies", "items": ["JSP", "Servlets", "RESTful APIs", "Frontend Development", "Responsive Design"] },
-    { "group": "Databases", "items": ["MySQL", "CRUD Operations", "Query Optimisation", "Schema Design", "SQL Backup & Migration"] },
-    { "group": "Networking", "items": ["TCP/IP", "IP Addressing", "Subnetting", "DNS", "DHCP", "Network Troubleshooting", "VPN Fundamentals", "VoIP"] },
-    { "group": "Systems & Infrastructure", "items": ["Windows Server", "Active Directory", "Software Deployment", "IT Infrastructure", "Endpoint Security", "System Troubleshooting"] },
-    { "group": "Monitoring & Operations", "items": ["Zabbix", "Network Monitoring", "Log Analysis", "Incident Troubleshooting"] },
-    { "group": "Cloud & DevOps", "items": ["Cloud Computing Fundamentals", "Linux Fundamentals", "VPS Deployment", "Git Workflows"] },
-    { "group": "Tools & Platforms", "items": ["Git", "GitHub", "VS Code", "Apache Tomcat", "ThingSpeak", "Power BI (Basic)", "Raspberry Pi Pico W"] },
-    { "group": "Core Strengths", "items": ["Problem Solving", "Debugging", "Algorithmic Thinking", "System Design Fundamentals", "Fast Learner"] }
+  "highlightSkills": [
+    "Java",
+    "MySQL"
   ],
-
+  "skills": [
+    {
+      "group": "Programming",
+      "items": [
+        "Java",
+        "JavaScript",
+        "HTML5",
+        "CSS3",
+        "Python (Basic)"
+      ]
+    },
+    {
+      "group": "Web Technologies",
+      "items": [
+        "JSP",
+        "Servlets",
+        "RESTful APIs",
+        "Frontend Development",
+        "Responsive Design"
+      ]
+    },
+    {
+      "group": "Databases",
+      "items": [
+        "MySQL",
+        "CRUD Operations",
+        "Query Optimisation",
+        "Schema Design",
+        "SQL Backup & Migration"
+      ]
+    },
+    {
+      "group": "Networking",
+      "items": [
+        "TCP/IP",
+        "IP Addressing",
+        "Subnetting",
+        "DNS",
+        "DHCP",
+        "Network Troubleshooting",
+        "VPN Fundamentals",
+        "VoIP"
+      ]
+    },
+    {
+      "group": "Systems & Infrastructure",
+      "items": [
+        "Windows Server",
+        "Active Directory",
+        "Software Deployment",
+        "IT Infrastructure",
+        "Endpoint Security",
+        "System Troubleshooting"
+      ]
+    },
+    {
+      "group": "Monitoring & Operations",
+      "items": [
+        "Zabbix",
+        "Network Monitoring",
+        "Log Analysis",
+        "Incident Troubleshooting"
+      ]
+    },
+    {
+      "group": "Cloud & DevOps",
+      "items": [
+        "Cloud Computing Fundamentals",
+        "Linux Fundamentals",
+        "VPS Deployment",
+        "Git Workflows"
+      ]
+    },
+    {
+      "group": "Tools & Platforms",
+      "items": [
+        "Git",
+        "GitHub",
+        "VS Code",
+        "Apache Tomcat",
+        "ThingSpeak",
+        "Power BI (Basic)",
+        "Raspberry Pi Pico W"
+      ]
+    },
+    {
+      "group": "Core Strengths",
+      "items": [
+        "Problem Solving",
+        "Debugging",
+        "Algorithmic Thinking",
+        "System Design Fundamentals",
+        "Fast Learner"
+      ]
+    }
+  ],
   "experience": [
     {
       "role": "IT Infrastructure & Network Intern",
@@ -64,12 +147,17 @@
       ]
     }
   ],
-
   "projects": [
     {
       "name": "UMT Classroom Booking System",
       "link": "https://github.com/aezmine",
-      "tech": ["Java", "JSP", "MySQL", "Apache Tomcat", "HTML/CSS"],
+      "tech": [
+        "Java",
+        "JSP",
+        "MySQL",
+        "Apache Tomcat",
+        "HTML/CSS"
+      ],
       "bullets": [
         "Developed a full web-based classroom reservation system using Java, JSP, and MySQL.",
         "Implemented booking conflict detection logic to prevent scheduling overlaps.",
@@ -80,7 +168,12 @@
     {
       "name": "Virtual Kelulut Repository System",
       "link": "https://github.com/aezmine",
-      "tech": ["Java", "MySQL", "JSP", "Database Design"],
+      "tech": [
+        "Java",
+        "MySQL",
+        "JSP",
+        "Database Design"
+      ],
       "bullets": [
         "Built a centralised digital data management system for kelulut research data at UMT.",
         "Designed and implemented a relational database schema for structured data storage and retrieval.",
@@ -91,7 +184,13 @@
     {
       "name": "Mini Weather Station — IoT",
       "link": "https://github.com/aezmine",
-      "tech": ["Raspberry Pi Pico W", "MicroPython", "ThingSpeak", "IoT Sensors", "Wi-Fi"],
+      "tech": [
+        "Raspberry Pi Pico W",
+        "MicroPython",
+        "ThingSpeak",
+        "IoT Sensors",
+        "Wi-Fi"
+      ],
       "bullets": [
         "Developed an IoT-based weather monitoring system using Raspberry Pi Pico W.",
         "Integrated temperature, humidity, light, and ultrasonic sensors for real-time environmental data collection.",
@@ -102,7 +201,11 @@
     {
       "name": "Hackathon X Smart City",
       "link": "",
-      "tech": ["Team Collaboration", "Rapid Prototyping", "Problem Solving"],
+      "tech": [
+        "Team Collaboration",
+        "Rapid Prototyping",
+        "Problem Solving"
+      ],
       "bullets": [
         "Collaborated in a team to rapidly prototype a functional Smart City solution under strict time constraints.",
         "Applied problem-solving and critical thinking in a competitive hackathon environment.",
@@ -110,35 +213,62 @@
       ]
     }
   ],
-
   "education": [
     {
       "school": "Universiti Malaysia Terengganu (UMT)",
       "degree": "Bachelor of Computer Science with Maritime Informatics (Honours)",
       "date": "2023 – Present",
       "cgpa": "3.54",
-      "details": ["Faculty of Computing and Mathematics", "Expected Graduation: 2027"],
-      "webOnlyDetails": ["Semester progression: 3.06 → 3.30 → 3.71 → 3.88 → 3.55 → 3.81"]
+      "details": [
+        "Faculty of Computing and Mathematics",
+        "Expected Graduation: 2027"
+      ],
+      "webOnlyDetails": [
+        "Semester progression: 3.06 → 3.30 → 3.71 → 3.88 → 3.55 → 3.81"
+      ]
     },
-    { "school": "Seri Lipis College", "degree": "STPM — Science Stream", "date": "2022 – 2023" },
-    { "school": "SMK (F) Sungai Koyan", "degree": "SPM — Science Stream", "date": "2020 – 2022" }
+    {
+      "school": "Seri Lipis College",
+      "degree": "STPM — Science Stream",
+      "date": "2022 – 2023"
+    },
+    {
+      "school": "SMK (F) Sungai Koyan",
+      "degree": "SPM — Science Stream",
+      "date": "2020 – 2022"
+    }
   ],
-
-  "languages": ["English — Intermediate (reading & writing)", "Bahasa Melayu — Fluent (native)"],
+  "languages": [
+    "English — Intermediate (reading & writing)",
+    "Bahasa Melayu — Fluent (native)"
+  ],
   "strengths": [
     "Strong problem-solving mindset with practical coding application",
     "Fast learner — quickly adapts to new technologies",
     "Self-driven; capable of independent project development",
     "Structured and logical approach to debugging"
   ],
-  "availability": ["Open to internship opportunities", "Willing to relocate for the right role", "Based in Pahang, Malaysia"],
-  "targetRoles": ["Cloud Computing & DevOps", "Network Engineering & Infrastructure", "Backend Software Development (Java / Web)", "Systems Administration & IT Support"],
-
+  "availability": [
+    "Open to internship opportunities",
+    "Willing to relocate for the right role",
+    "Based in Pahang, Malaysia"
+  ],
+  "targetRoles": [
+    "Cloud Computing & DevOps",
+    "Network Engineering & Infrastructure",
+    "Backend Software Development (Java / Web)",
+    "Systems Administration & IT Support"
+  ],
   "pdf": {
     "maxBulletsPerJob": 4,
     "maxBulletsPerProject": 4,
     "references": [
-      { "name": "Dr. Assoc. Prof. Zuriana Abu Bakar", "detail": "Universiti Malaysia Terengganu", "link": "linkedin.com/in/zuriana-abu-bakar-034271157" }
+      {
+        "name": "Dr. Assoc. Prof. Zuriana Abu Bakar",
+        "detail": "Universiti Malaysia Terengganu",
+        "link": "linkedin.com/in/zuriana-abu-bakar-034271157"
+      }
     ]
-  }
+  },
+  "lastDatabaseSave": 1798189725319
 }
