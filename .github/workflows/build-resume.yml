@@ -1,5 +1,6 @@
 name: Build resume
-# Save in the admin page (or edit resume.json) -> this rebuilds the site, ATS page, chatbot and PDF, then commits them.
+# Saving in the admin page starts this through api/publish.js. It copies the database into resume.json,
+# rebuilds the site, ATS page, chatbot and PDF, then commits them. The schedule is only a backup.
 on:
   push:
     branches: [main]

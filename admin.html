@@ -43,10 +43,10 @@
     <div id="editor" class="container editor" hidden>
         <nav id="sections" class="sections" aria-label="Resume sections"></nav>
         <main>
-            <div id="publish" class="notice" hidden>
-                Saved. Your site updates at the next check, about every 30 minutes. In a hurry?
-                <a href="https://github.com/aezmine/aezmine.github.io/actions/workflows/build-resume.yml" target="_blank" rel="noopener">Publish now on GitHub ↗</a>
-                (press “Run workflow”).
+            <div id="publish" class="notice" role="status" hidden>
+                <span id="publish-text"></span>
+                <button type="button" id="publish-now" class="link" hidden>Publish now</button>
+                <a id="publish-link" href="https://github.com/aezmine/aezmine.github.io/actions/workflows/build-resume.yml" target="_blank" rel="noopener" hidden>Publish on GitHub ↗</a>
             </div>
             <div id="form" class="panel"></div>
         </main>

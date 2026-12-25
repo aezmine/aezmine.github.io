@@ -51,7 +51,7 @@
     firebase.initializeApp(window.getFirebaseConfig());
     const auth = firebase.auth();
     const doc = firebase.firestore().collection('portfolio_config').doc('resume');
-    let data = null, dirty = false, current = 0, savedAt = 0, ids = 0, leaving = false;
+    let data = null, dirty = false, current = 0, savedAt = 0, publishStarted = 0, ids = 0, leaving = false;
     const open = new WeakSet(); // expanded cards
 
     /* ── Small helpers ──────────────────────────────────────── */
@@ -234,7 +234,8 @@
             await doc.set({ json: JSON.stringify(clean), savedAt: now });
             savedAt = now;
             dirty = JSON.stringify(data) !== sent; // typed while saving
-            if (dirty) changed(); else published(false);
+            if (dirty) changed();
+            publish();
         } catch (e) {
             changed();
             status('Not saved', 'bad');
@@ -243,8 +244,30 @@
     }
     function published(yes) {
         $('publish').hidden = yes;
+        if (yes) publishStarted = 0;
         if (!dirty) status(yes ? 'Published' : 'Saved', 'good');
     }
+    function notice(text, { retry = false, link = false } = {}) {
+        $('publish-text').textContent = text;
+        $('publish-now').hidden = !retry;
+        $('publish-link').hidden = !link;
+    }
+    // Asks /api/publish to start the GitHub build
+    async function publish() {
+        published(false);
+        notice('Saved. Starting to publish…');
+        try {
+            const idToken = await auth.currentUser.getIdToken();
+            const res = await fetch('/api/publish', { method: 'POST', headers: { Authorization: `Bearer ${idToken}` } });
+            if (!res.ok) throw new Error((await res.json().catch(() => ({}))).error || `HTTP ${res.status}`);
+            publishStarted = Date.now();
+            notice('Publishing your website, ATS page, chatbot and PDF. This usually takes 1–2 minutes.');
+        } catch (e) {
+            publishStarted = 0;
+            notice(`Saved, but not published yet: ${e.message}.`, { retry: true, link: true });
+        }
+    }
+    $('publish-now').onclick = publish;
     const fetchLive = async () => {
         const res = await fetch('resume.json', { cache: 'no-store' });
         if (!res.ok) throw new Error(`resume.json: HTTP ${res.status}`);
@@ -252,8 +275,12 @@
     };
     setInterval(async () => {
         if (!data || $('publish').hidden) return;
-        try { if (((await fetchLive()).lastDatabaseSave || 0) >= savedAt) published(true); } catch { /* try again later */ }
-    }, 60000);
+        try { if (((await fetchLive()).lastDatabaseSave || 0) >= savedAt) return published(true); } catch { /* try again later */ }
+        if (publishStarted && Date.now() - publishStarted > 5 * 60000) {
+            publishStarted = 0;
+            notice('Publishing is taking longer than usual. Check the build on GitHub, or try again.', { retry: true, link: true });
+        }
+    }, 10000);
 
     async function load() {
         status('Loading…');
@@ -267,6 +294,7 @@
         $('save').disabled = true;
         show(current);
         published(!pending);
+        if (pending) notice('Your last save is not on the website yet.', { retry: true });
     }
 
     /* ── Events ─────────────────────────────────────────────── */
