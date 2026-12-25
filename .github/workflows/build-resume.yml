@@ -1,0 +1,39 @@
+name: Build resume
+# Save in the admin page (or edit resume.json) -> this rebuilds the site, ATS page, chatbot and PDF, then commits them.
+on:
+  push:
+    branches: [main]
+    paths: [resume.json, 'scripts/**', assets/pic04.png, .github/workflows/build-resume.yml]
+  schedule:
+    - cron: '17,47 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: build-resume
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/pull.mjs
+      - name: Check for changes
+        id: check
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = schedule ] && git diff --quiet; then echo "build=no" >> "$GITHUB_OUTPUT"; else echo "build=yes" >> "$GITHUB_OUTPUT"; fi
+      - if: steps.check.outputs.build == 'yes'
+        run: npm run build
+      - name: Commit generated files
+        if: steps.check.outputs.build == 'yes'
+        run: |
+          git add resume.json index.html ats.html chat-answers.js resume.html assets/AZMIN_RESUME.pdf assets/resume-preview.png
+          if git diff --cached --quiet; then echo "Nothing changed"; exit 0; fi
+          git config user.name "$(git log -1 --format=%an)"
+          git config user.email "$(git log -1 --format=%ae)"
+          git commit -m "Rebuild resume from resume.json"
+          git push

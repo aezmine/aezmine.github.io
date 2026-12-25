@@ -782,8 +782,11 @@ a:focus-visible {
 }
 
 .resume-preview {
+    display: block;
     width: 100%;
-    min-height: 600px;
+    max-width: 794px;
+    height: auto;
+    margin: 0 auto;
     border: 1px solid var(--border);
     border-radius: var(--radius);
     background: var(--surface-alt);
@@ -917,9 +920,6 @@ a:focus-visible {
         min-width: auto;
     }
 
-    .resume-preview {
-        min-height: 480px;
-    }
 }
 
 /* ── Responsive — Mobile (max 640px) ─────────────────────── */
@@ -973,9 +973,6 @@ a:focus-visible {
         align-items: flex-start;
     }
 
-    .resume-preview {
-        min-height: 420px;
-    }
 
     .timeline-header {
         flex-direction: column;

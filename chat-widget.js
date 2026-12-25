@@ -22,59 +22,56 @@
             title: '👋 Who is Azmin Hassan?',
             shortLabel: 'About Azmin',
             keywords: ['who', 'about', 'azmin', 'background', 'bio', 'profile', 'intro', 'introduce', 'summary', 'person'],
-            answer: `<strong>Azmin Hassan</strong> is a backend-focused Computer Science undergraduate at <strong>Universiti Malaysia Terengganu (UMT)</strong> with strong interests in <strong>Cloud Computing, Networking, and DevOps</strong>.<br><br>He has practical experience in Java, MySQL, web development, and IoT solutions, and is currently expanding his hands-on infrastructure skills as a <strong>Network Engineer Intern at CardBiz</strong>.<br><br>Fast learner, disciplined, and passionate about solving real-world infrastructure and software problems.`,
             followups: ['education', 'projects', 'skills', 'contact']
         },
         education: {
             title: '🎓 Education & CGPA',
             shortLabel: 'Education',
             keywords: ['education', 'degree', 'cgpa', 'gpa', 'study', 'studying', 'university', 'umt', 'stpm', 'spm', 'school', 'grade', 'result', 'academic', 'faculty'],
-            answer: `🎓 <strong>Universiti Malaysia Terengganu (UMT)</strong> (2023 – Expected 2027)<br>• <strong>Degree:</strong> Bachelor of Computer Science with Maritime Informatics (Honours)<br>• <strong>Faculty:</strong> Faculty of Computing and Mathematics<br>• <strong>Current CGPA:</strong> <strong>3.54</strong><br>• Consistent top academic record across all semesters.<br><br>🏛️ <strong>Prior Education:</strong><br>• <strong>STPM (Science Stream):</strong> Kolej Tingkatan Enam Seri Lipis (2022 – 2023)<br>• <strong>SPM (Science Stream):</strong> SMK (F) Sungai Koyan (2020 – 2022)`,
             followups: ['experience', 'projects', 'resume']
         },
         projects: {
             title: '🛠️ Key Projects',
             shortLabel: 'Projects',
             keywords: ['project', 'projects', 'booking', 'kelulut', 'weather', 'iot', 'hackathon', 'build', 'built', 'system', 'classroom', 'work done'],
-            answer: `Here are Azmin's featured projects:<br><br>1. <strong>UMT Classroom Booking System</strong><br>• Built with <strong>Java, JSP, MySQL, and Apache Tomcat</strong>.<br>• Features automated conflict detection to prevent scheduling overlaps and structured database management.<br><br>2. <strong>Virtual Repository Kelulut System</strong> (In Progress)<br>• Centralized digital research repository for stingless bee (kelulut) research data at UMT.<br>• Designed relational schema for structured data accessibility.<br><br>3. <strong>Mini Weather Station (IoT)</strong><br>• Real-time environmental monitoring built using <strong>Raspberry Pi Pico W</strong> &amp; <strong>MicroPython</strong>.<br>• Transmits live sensor readings to the <strong>ThingSpeak</strong> cloud platform.<br><br>4. <strong>Hackathon X Smart City</strong><br>• Team hackathon participant developing rapid prototypes under tight deadlines.<br><br><a href="#projects" class="chat-link">👉 Jump to Projects section on page</a>`,
             followups: ['skills', 'experience', 'resume']
         },
         skills: {
             title: '💻 Technical Skills & Tools',
             shortLabel: 'Technical Skills',
             keywords: ['skill', 'skills', 'tech', 'stack', 'language', 'languages', 'java', 'python', 'javascript', 'html', 'css', 'jsp', 'mysql', 'database', 'sql', 'tools', 'zabbix', 'network', 'networking', 'linux', 'cloud', 'devops'],
-            answer: `Here is Azmin's technical skillset:<br><br>• <strong>Languages:</strong> Java (Primary), JavaScript, HTML5, CSS3, Python (Basic)<br>• <strong>Web &amp; Backend:</strong> JSP, Servlets, RESTful APIs, Apache Tomcat<br>• <strong>Databases:</strong> MySQL (CRUD, schema design, queries, backup &amp; migration)<br>• <strong>Networking:</strong> TCP/IP, IP addressing, subnetting, DNS, DHCP, VPN fundamentals, VoIP<br>• <strong>Systems &amp; Cloud:</strong> Windows Server, Linux fundamentals, VPS deployment, IT infrastructure<br>• <strong>Monitoring &amp; Tools:</strong> Zabbix, Git &amp; GitHub, VS Code, Raspberry Pi Pico W, ThingSpeak<br><br><a href="#skills" class="chat-link">👉 Jump to Skills section on page</a>`,
             followups: ['projects', 'roles', 'contact']
         },
         experience: {
             title: '💼 Work Experience',
             shortLabel: 'Work Experience',
             keywords: ['experience', 'work', 'job', 'intern', 'internship', 'cardbiz', 'mcdonald', 'mcdonalds', 'shopee', 'j&t', 'history', 'career', 'employment'],
-            answer: `Azmin's professional and practical experience:<br><br>• <strong>Network Engineer Intern | CardBiz</strong> (Aug 2026 – Present)<br>Assisting with network infrastructure, hardware configuration, troubleshooting, and network operations.<br><br>• <strong>Logistics Assistant (Part-Time) | J&T Express &amp; Shopee</strong> (2024 – 2025)<br>Handled accurate parcel sorting and logistics workflow in high-volume distribution centers.<br><br>• <strong>Crew Trainee | McDonald's</strong> (2023)<br>Maintained operational speed and quality under high-pressure conditions, trained new staff on SOPs.`,
             followups: ['education', 'projects', 'resume']
         },
         resume: {
             title: '📄 View & Download Resume',
             shortLabel: 'Resume / CV',
             keywords: ['resume', 'cv', 'pdf', 'ats', 'download', 'drive', 'document'],
-            answer: `You can access Azmin's resume directly:<br><br>• <a href="assets/AZMIN_RESUME.pdf" download="Azmin_Hassan_Resume.pdf" class="chat-link">📥 <strong>Download PDF Resume</strong></a><br>• <a href="ats.html" target="_blank" rel="noopener noreferrer" class="chat-link">📄 <strong>Open ATS-Friendly Version</strong> ↗</a><br>• <a href="https://drive.google.com/file/d/1OkCXofpvz6rof-wE3wqWuxB-YvXyEnY-/view" target="_blank" rel="noopener noreferrer" class="chat-link">☁️ <strong>View on Google Drive</strong> ↗</a>`,
             followups: ['contact', 'skills', 'experience']
         },
         roles: {
             title: '🏢 Career Goals & Target Roles',
             shortLabel: 'Target Roles',
             keywords: ['role', 'roles', 'position', 'seeking', 'interested', 'goal', 'goals', 'objective', 'looking for', 'hire', 'opportunity'],
-            answer: `Azmin is actively pursuing opportunities in:<br><br>• <strong>Cloud Computing &amp; DevOps</strong><br>• <strong>Network Engineering &amp; Infrastructure</strong><br>• <strong>Backend Software Development (Java / Web)</strong><br>• <strong>Systems Administration &amp; IT Support</strong><br><br>He is adaptable, proactive, and open to relocation for compelling roles.`,
             followups: ['skills', 'experience', 'contact']
         },
         contact: {
             title: '📬 How to Contact Azmin',
             shortLabel: 'Contact Info',
             keywords: ['contact', 'email', 'phone', 'whatsapp', 'linkedin', 'github', 'reach', 'call', 'message', 'social', 'address', 'location', 'where'],
-            answer: `You can reach Azmin directly via:<br><br>• <strong>Email:</strong> <a href="mailto:aezmine@gmail.com" class="chat-link">aezmine@gmail.com</a><br>• <strong>Phone / WhatsApp:</strong> <a href="tel:+601139018046" class="chat-link">+60 11-3901 8046</a><br>• <strong>LinkedIn:</strong> <a href="https://www.linkedin.com/in/aezmine/" target="_blank" rel="noopener noreferrer" class="chat-link">linkedin.com/in/aezmine ↗</a><br>• <strong>GitHub:</strong> <a href="https://github.com/aezmine" target="_blank" rel="noopener noreferrer" class="chat-link">github.com/aezmine ↗</a><br>• <strong>Location:</strong> Pahang / Terengganu, Malaysia (Open to relocate)`,
             followups: ['resume', 'projects', 'about']
         }
     };
+
+    // Answers are generated from resume.json into chat-answers.js
+    for (const [key, item] of Object.entries(KNOWLEDGE_BASE)) {
+        item.answer = (window.RESUME_ANSWERS || {})[key] || 'Please see the matching section on this page.';
+    }
 
     // Primary questions shown at start
     const STARTER_KEYS = ['about', 'education', 'projects', 'skills', 'experience', 'resume', 'contact'];
