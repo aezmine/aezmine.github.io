@@ -82,7 +82,9 @@ ${each(items, i => `<span class="additional-item">${rich(i)}</span>`)}
 </div>
 </div>`;
 
+const brand = href => `<a href="${href}" class="brand" aria-label="${esc(r.name)} — home">${esc(r.name)}</a>`;
 fill('index.html', {
+    brand: brand('#home'),
     meta: `<title>${esc(r.name)} | ${esc(r.title)}</title>
 <meta name="description" content="${esc(r.searchDescription)}">
 <meta name="author" content="${esc(r.name)}">
@@ -156,6 +158,7 @@ ${each(list, ([k, v]) => `<tr><td>${esc(k)}:</td><td>${rich(v)}</td></tr>`)}
 </tbody></table>`;
 
 fill('ats.html', {
+    brand: brand('index.html'),
     title: `<title>${esc(r.name)} — ATS Resume</title>`,
     body: [
         `<h1 class="r-name">${esc(r.name.toUpperCase())}</h1>

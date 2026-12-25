@@ -1,34 +1,62 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="robots" content="noindex">
-<title>Edit resume</title>
-<link rel="stylesheet" href="admin.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex">
+    <title>Edit resume</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="icon" href="assets/pic06.png" type="image/png">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="admin.css">
 </head>
 <body>
-<form id="login" hidden>
-    <h1>Edit resume</h1>
-    <label>Password <input type="password" id="password" autocomplete="current-password" required></label>
-    <button class="primary">Sign in</button>
-    <p id="login-error" role="alert"></p>
-</form>
-<div id="editor" hidden>
-    <div class="bar">
-        <strong>Edit resume</strong><span id="status" role="status"></span>
-        <button type="button" id="logout">Sign out</button>
-        <button type="button" id="save" class="primary">Save</button>
+    <header class="site-header">
+        <div class="container header-inner">
+            <a href="index.html" class="brand">← Portfolio</a>
+            <div id="actions" class="actions" hidden>
+                <span id="status" class="status" role="status"></span>
+                <button type="button" id="logout" class="btn btn-outline btn-sm">Sign out</button>
+                <button type="button" id="save" class="btn btn-primary btn-sm" title="Ctrl+S" disabled>Save changes</button>
+            </div>
+        </div>
+    </header>
+
+    <p id="loading" class="loading" role="status">Loading…</p>
+
+    <form id="login" class="panel login" hidden>
+        <h1>Edit resume</h1>
+        <p class="hint">Sign in to update your website, ATS page, chatbot and PDF.</p>
+        <div class="field">
+            <label for="password">Password</label>
+            <div class="with-button">
+                <input type="password" id="password" autocomplete="current-password" required>
+                <button type="button" id="reveal" class="btn btn-outline btn-sm" aria-pressed="false">Show</button>
+            </div>
+        </div>
+        <p id="login-error" class="error" role="alert"></p>
+        <button id="signin" class="btn btn-primary">Sign in</button>
+    </form>
+
+    <div id="editor" class="container editor" hidden>
+        <nav id="sections" class="sections" aria-label="Resume sections"></nav>
+        <main>
+            <div id="publish" class="notice" hidden>
+                Saved. Your site updates at the next check, about every 30 minutes. In a hurry?
+                <a href="https://github.com/aezmine/aezmine.github.io/actions/workflows/build-resume.yml" target="_blank" rel="noopener">Publish now on GitHub ↗</a>
+                (press “Run workflow”).
+            </div>
+            <div id="form" class="panel"></div>
+        </main>
     </div>
-    <p class="hint">Saving updates the website, ATS page, chatbot and PDF at the next rebuild (checked about every 30 minutes).
-        To publish straight away, open <a href="https://github.com/aezmine/aezmine.github.io/actions/workflows/build-resume.yml" target="_blank" rel="noopener">GitHub Actions</a> and press “Run workflow”.
-        Use **two stars** around text to make it bold.</p>
-    <div id="form"></div>
-</div>
-<script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
-<script src="firebase-config.js"></script>
-<script src="admin.js"></script>
+    <div id="toast" class="toast" role="status" hidden></div>
+
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
+    <script src="firebase-config.js"></script>
+    <script src="admin.js"></script>
 </body>
 </html>

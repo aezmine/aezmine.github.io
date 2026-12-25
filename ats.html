@@ -8,112 +8,34 @@
 <!-- /resume:title -->
 
     <meta name="robots" content="noindex">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="icon" href="assets/pic06.png" type="image/png">
+    <link rel="stylesheet" href="style.css">
     <style>
         /* ── Screen styles (toolbar) ────────────────────── */
         * { box-sizing: border-box; margin: 0; padding: 0; }
 
         body {
             font-family: Arial, Helvetica, sans-serif;
-            background: #f0f0f0;
+            background: var(--bg);
             color: #111;
             font-size: 14px;
             line-height: 1.5;
         }
 
-        /* Sticky toolbar — hidden when printing */
-        .ats-toolbar {
-            position: sticky;
-            top: 0;
-            z-index: 100;
-            background: #1e293b;
-            color: #f8fafc;
-            padding: 12px 24px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 16px;
-            flex-wrap: wrap;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.25);
-        }
+        .site-header { font-family: var(--font-sans); font-size: 1rem; line-height: 1.7; }
 
-        .toolbar-info {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-        }
-
-        .ats-badge {
-            background: #4F46E5;
-            color: #fff;
-            font-size: 11px;
-            font-weight: 700;
-            letter-spacing: 0.08em;
-            padding: 3px 9px;
-            border-radius: 4px;
-            text-transform: uppercase;
-        }
-
-        .toolbar-label {
+        .ats-note {
+            max-width: 794px;
+            margin: 0 auto 14px;
+            font-family: var(--font-sans);
             font-size: 13px;
-            color: #cbd5e1;
+            color: var(--text-secondary);
         }
 
-        .toolbar-hint {
-            font-size: 12px;
-            color: #94a3b8;
-            font-style: italic;
-        }
-
-        .toolbar-actions {
-            display: flex;
-            gap: 10px;
-            align-items: center;
-            flex-wrap: wrap;
-        }
-
-        .btn-print {
-            display: inline-flex;
-            align-items: center;
-            gap: 7px;
-            background: #4F46E5;
-            color: #fff;
-            border: none;
-            padding: 9px 18px;
-            border-radius: 6px;
-            font-size: 13px;
-            font-weight: 700;
-            cursor: pointer;
-            font-family: Arial, sans-serif;
-            transition: background 150ms;
-            text-decoration: none;
-        }
-
-        .btn-print:hover {
-            background: #4338CA;
-            color: #fff;
-        }
-
-        .btn-back {
-            display: inline-flex;
-            align-items: center;
-            gap: 7px;
-            background: transparent;
-            color: #cbd5e1;
-            border: 1px solid #475569;
-            padding: 8px 16px;
-            border-radius: 6px;
-            font-size: 13px;
-            font-weight: 600;
-            cursor: pointer;
-            font-family: Arial, sans-serif;
-            transition: all 150ms;
-            text-decoration: none;
-        }
-
-        .btn-back:hover {
-            background: #334155;
-            color: #f8fafc;
-        }
+        .ats-note strong { color: var(--accent); }
 
         /* ── Resume Paper ───────────────────────────────── */
         .page-wrap {
@@ -297,7 +219,7 @@
         @media print {
             body { background: white; }
 
-            .ats-toolbar { display: none !important; }
+            .site-header, .ats-note { display: none !important; }
 
             .page-wrap {
                 padding: 0;
@@ -327,38 +249,48 @@
 
         /* ── Mobile ──────────────────────────────────────── */
         @media (max-width: 640px) {
-            .toolbar-hint { display: none; }
-            .ats-toolbar { padding: 10px 16px; }
             .resume-page { padding: 28px 20px; }
         }
     </style>
 </head>
 <body>
 
-    <!-- ── Toolbar ─────────────────────────────────────── -->
-    <div class="ats-toolbar" role="toolbar" aria-label="ATS resume actions">
-        <div class="toolbar-info">
-            <span class="ats-badge">ATS Mode</span>
-            <span class="toolbar-label">Plain-text resume — optimised for Applicant Tracking Systems</span>
-        </div>
-        <div class="toolbar-actions">
-            <span class="toolbar-hint">Print → Save as PDF to download</span>
-            <a href="index.html" class="btn-back" id="ats-back-btn" aria-label="Back to portfolio">
-                ← Back to Portfolio
-            </a>
-            <button class="btn-print" id="ats-print-btn" onclick="window.print()" aria-label="Print or save as PDF">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <!-- ── Header (same as index.html) ─────────────────── -->
+    <header class="site-header">
+        <div class="container header-inner">
+            <!-- resume:brand -->
+<a href="index.html" class="brand" aria-label="Azmin Hassan — home">Azmin Hassan</a>
+<!-- /resume:brand -->
+
+            <nav id="site-nav" class="site-nav" aria-label="Primary navigation">
+                <a href="index.html#summary">Summary</a>
+                <a href="index.html#skills">Skills</a>
+                <a href="index.html#experience">Experience</a>
+                <a href="index.html#projects">Projects</a>
+                <a href="index.html#education">Education</a>
+                <a href="index.html#resume">Resume</a>
+            </nav>
+
+            <button type="button" class="btn btn-primary btn-sm" onclick="window.print()">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <polyline points="6 9 6 2 18 2 18 9"/>
                     <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>
                     <rect x="6" y="14" width="12" height="8"/>
                 </svg>
                 Print / Save as PDF
             </button>
+
+            <button class="nav-toggle" id="nav-toggle" aria-controls="site-nav" aria-expanded="false" aria-label="Toggle navigation menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
         </div>
-    </div>
+    </header>
 
     <!-- ── Resume Paper ────────────────────────────────── -->
     <div class="page-wrap">
+        <p class="ats-note"><strong>ATS Mode</strong> — plain-text resume, optimised for Applicant Tracking Systems.</p>
         <div class="resume-page" role="main" aria-label="ATS resume content">
 <!-- resume:body -->
 <h1 class="r-name">AZMIN HASSAN</h1>
@@ -495,5 +427,12 @@ Pahang, Malaysia
         </div><!-- /resume-page -->
     </div><!-- /page-wrap -->
 
+    <script>
+        const navToggle = document.getElementById('nav-toggle');
+        navToggle.addEventListener('click', () => {
+            const open = document.getElementById('site-nav').classList.toggle('open');
+            navToggle.setAttribute('aria-expanded', String(open));
+        });
+    </script>
 </body>
 </html>
