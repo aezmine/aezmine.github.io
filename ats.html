@@ -307,9 +307,17 @@
                 width: 100%;
                 max-width: 100%;
                 margin: 0;
-                padding: 18mm 18mm;
+                padding: 15mm 18mm;
                 box-shadow: none;
+                /* Repeat the padding on every printed page, not just the first and last */
+                -webkit-box-decoration-break: clone;
+                box-decoration-break: clone;
             }
+
+            /* Never split a job, project or skill row, or leave a heading alone */
+            .r-entry, .r-ul li, tr { break-inside: avoid; }
+            .r-section-title, .r-entry-header, .r-entry-tech { break-after: avoid; }
+            .r-para, .r-ul li { orphans: 3; widows: 3; }
 
             @page {
                 size: A4;
