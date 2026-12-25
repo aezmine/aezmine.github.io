@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "description": "Azmin Hassan Portfolio",
   "scripts": {
-    "build": "node scripts/build.mjs",
+    "resume": "node scripts/build.mjs",
     "start": "npx serve -l 3000 .",
     "dev": "npx serve -l 3000 ."
   }

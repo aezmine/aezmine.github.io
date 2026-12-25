@@ -1,8 +1,8 @@
 // Generates every version of the resume from resume.json:
 //   index.html, ats.html (the parts between "resume:xxx" markers),
 //   chat-answers.js, resume.html, assets/AZMIN_RESUME.pdf, assets/resume-preview.png
-// Usage: npm run build          (needs Google Chrome; set CHROME_PATH if not found)
-//        npm run build -- --no-pdf
+// Usage: npm run resume          (needs Google Chrome; set CHROME_PATH if not found)
+//        npm run resume -- --no-pdf
 import { readFileSync, writeFileSync, existsSync, mkdtempSync, rmSync, statSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath, pathToFileURL } from 'node:url';

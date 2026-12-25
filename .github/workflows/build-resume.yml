@@ -27,7 +27,7 @@ jobs:
         run: |
           if [ "$GITHUB_EVENT_NAME" = schedule ] && git diff --quiet; then echo "build=no" >> "$GITHUB_OUTPUT"; else echo "build=yes" >> "$GITHUB_OUTPUT"; fi
       - if: steps.check.outputs.build == 'yes'
-        run: npm run build
+        run: npm run resume
       - name: Commit generated files
         if: steps.check.outputs.build == 'yes'
         run: |
