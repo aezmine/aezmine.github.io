@@ -1,18 +1,23 @@
 /**
  * VERCEL SERVERLESS FUNCTION: /api/visits
- *   POST  called by visit.js on each page view; stores it in the Firestore "visits" collection
- *   GET   returns the visits to the signed-in admin (?days=1..90)
- * Browsers never touch the collection directly: firestore.rules denies it, and this function
+ *   POST    called by visit.js on each page view; stores it in the Firestore "visits" collection
+ *   GET     (admin) visits and links: ?days=1..90, or ?since=<time> for only the visits that changed
+ *   PUT     (admin) creates a personal link { label }, kept in the "links" collection
+ *   DELETE  (admin) removes a personal link: ?link=<code>
+ * Browsers never touch the collections directly: firestore.rules denies it, and this function
  * uses the service account in FIREBASE_SERVICE_ACCOUNT (the JSON key, set in Vercel).
+ * Optional phone alerts: set TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID in Vercel.
  */
 const crypto = require('node:crypto');
 const dns = require('node:dns').promises;
+const Interest = require('../interest.js');
 
 const ADMIN_EMAIL = 'aezmine@gmail.com';
 const API_KEY = process.env.FIREBASE_API_KEY || 'AIzaSyCiNN_0FVfV5908NNo7XC2DM9u0O6sb2bw';
 const KEEP_DAYS = 90;
 const MAX_ROWS = 2000;
 const DAY = 86400000;
+const SECTIONS = ['summary', 'skills', 'experience', 'projects', 'education', 'additional'];
 const BOTS = /bot\b|bot\/|crawl|spider|slurp|preview|facebookexternalhit|^whatsapp|telegram|headless|lighthouse|monitor|curl|wget|python|axios|node-fetch|go-http|okhttp|java\/|scan/i;
 
 /* ── Firestore over REST ─────────────────────────────────── */
@@ -39,13 +44,21 @@ async function db(sa, method, path, body) {
     if (!r.ok) throw Object.assign(new Error(`Firestore HTTP ${r.status}`), { status: r.status });
     return r.json();
 }
-const encode = v => Array.isArray(v) ? { arrayValue: { values: v.map(encode) } } : v instanceof Date ? { timestampValue: v.toISOString() } : typeof v === 'number' ? { integerValue: String(v) } : { stringValue: v };
-const decode = v => v.arrayValue ? (v.arrayValue.values || []).map(decode) : v.integerValue !== undefined ? Number(v.integerValue) : v.timestampValue ?? v.stringValue ?? '';
+const encode = v => Array.isArray(v) ? { arrayValue: { values: v.map(encode) } } : v instanceof Date ? { timestampValue: v.toISOString() }
+    : typeof v === 'number' ? { integerValue: String(v) } : typeof v === 'object' ? { mapValue: fields(v) } : { stringValue: v };
+const decode = v => v.arrayValue ? (v.arrayValue.values || []).map(decode) : v.mapValue ? decodeAll(v.mapValue.fields)
+    : v.integerValue !== undefined ? Number(v.integerValue) : v.timestampValue ?? v.stringValue ?? '';
+const decodeAll = f => Object.fromEntries(Object.entries(f || {}).map(([k, v]) => [k, decode(v)]));
 const fields = o => ({ fields: Object.fromEntries(Object.entries(o).map(([k, v]) => [k, encode(v)])) });
-const byTime = (op, date) => ({ fieldFilter: { field: { fieldPath: 'at' }, op, value: encode(date) } });
+const row = d => ({ id: d.name.split('/').pop(), ...decodeAll(d.fields) });
+const where = (field, op, value) => ({ fieldFilter: { field: { fieldPath: field }, op, value: encode(value) } });
+async function query(sa, q) {
+    const found = await db(sa, 'POST', ':runQuery', { structuredQuery: { from: [{ collectionId: 'visits' }], ...q } });
+    return found.filter(x => x.document).map(x => row(x.document));
+}
 
 async function deleteOld(sa) {
-    const found = await db(sa, 'POST', ':runQuery', { structuredQuery: { from: [{ collectionId: 'visits' }], select: { fields: [{ fieldPath: '__name__' }] }, where: byTime('LESS_THAN', new Date(Date.now() - KEEP_DAYS * DAY)), limit: 300 } });
+    const found = await db(sa, 'POST', ':runQuery', { structuredQuery: { from: [{ collectionId: 'visits' }], select: { fields: [{ fieldPath: '__name__' }] }, where: where('at', 'LESS_THAN', new Date(Date.now() - KEEP_DAYS * DAY)), limit: 300 } });
     const writes = found.filter(x => x.document).map(x => ({ delete: x.document.name }));
     if (writes.length) await db(sa, 'POST', ':commit', { writes });
 }
@@ -68,6 +81,17 @@ function parseAgent(ua, hints) {
 }
 async function hostname(ip) {
     try { return text((await new dns.Resolver({ timeout: 1200, tries: 1 }).reverse(ip))[0], 200); } catch { return ''; }
+}
+// Who runs the visitor's network, from Team Cymru's public DNS list. Only the network number is sent, not the IP.
+const orgs = new Map();
+async function organisation(asn) {
+    if (!/^\d+$/.test(asn)) return '';
+    if (!orgs.has(asn)) try {
+        const answer = (await new dns.Resolver({ timeout: 1200, tries: 1 }).resolveTxt(`AS${asn}.asn.cymru.com`))[0].join('');
+        // "4788 | MY | apnic | 1996-10-20 | TTSSB-MY - TM TECHNOLOGY SERVICES SDN. BHD., MY"
+        orgs.set(asn, text(answer.split('|').slice(4).join('|').replace(/, [A-Z]{2}$/, '').replace(/^\s*\S+ - /, ''), 80));
+    } catch { return ''; }
+    return orgs.get(asn);
 }
 
 const recent = new Map(); // ip -> request times, to slow down floods
@@ -92,42 +116,88 @@ async function record(req, res) {
 
     if (b.update) {
         const actions = (Array.isArray(b.actions) ? b.actions : []).slice(0, 20).map(a => text(a, 60));
-        const seconds = Math.min(86400, Math.max(0, Math.round(Number(b.seconds)) || 0));
-        await db(sa, 'PATCH', `/visits/${b.id}?updateMask.fieldPaths=seconds&updateMask.fieldPaths=actions&currentDocument.exists=true`, fields({ seconds, actions }));
+        const whole = (n, max) => Math.min(max, Math.max(0, Math.round(Number(n)) || 0));
+        const sections = Object.fromEntries(SECTIONS.filter(k => b.sections?.[k]).map(k => [k, whole(b.sections[k], 86400)]));
+        const change = { seconds: whole(b.seconds, 86400), scroll: whole(b.scroll, 100), actions, sections, seen: new Date() };
+        const mask = Object.keys(change).map(k => `updateMask.fieldPaths=${k}`).join('&');
+        const saved = await db(sa, 'PATCH', `/visits/${b.id}?${mask}&currentDocument.exists=true`, fields(change));
+        await phoneAlert(sa, row(saved)).catch(e => console.error('[visits] alert:', e.message));
         return res.status(204).end();
     }
+    const now = new Date(), asn = text(h['x-vercel-ip-as-number'], 12);
+    const [name, org] = await Promise.all([hostname(ip), organisation(asn)]);
     await db(sa, 'POST', `/visits?documentId=${b.id}`, fields({
-        at: new Date(), ip, hostname: await hostname(ip),
+        at: now, seen: now, ip, hostname: name, network: asn ? `AS${asn}` : '', org,
         country: text(h['x-vercel-ip-country'], 2), region: text(h['x-vercel-ip-country-region'], 10), city: place(h['x-vercel-ip-city']),
-        network: h['x-vercel-ip-as-number'] ? `AS${text(h['x-vercel-ip-as-number'], 12)}` : '',
         ...parseAgent(ua, { model: b.model, platformVersion: b.platformVersion }), userAgent: ua,
         page: text(b.page, 100), referrer: text(b.referrer, 300), campaign: text(b.campaign, 100),
         language: text(b.language, 20), timezone: text(b.timezone, 50), screen: text(b.screen, 20),
-        seconds: 0, actions: [],
+        seconds: 0, scroll: 0, actions: [], sections: {},
     }));
     if (Math.random() < 0.02) await deleteOld(sa);
     return res.status(204).end();
 }
 
-async function list(req, res) {
+/* ── Optional Telegram alert when someone reaches High interest (once a day per person) ── */
+async function phoneAlert(sa, visit) {
+    const { TELEGRAM_BOT_TOKEN: bot, TELEGRAM_CHAT_ID: chat } = process.env;
+    if (!bot || !chat || visit.alerted) return;
+    const key = Interest.personKey(visit);
+    const visits = (await query(sa, { where: where('ip', 'EQUAL', visit.ip), limit: 200 }))
+        .filter(v => Interest.personKey(v) === key).sort((a, b) => new Date(a.at) - new Date(b.at));
+    if (visits.some(v => v.alerted && Date.now() - v.alerted < DAY)) return;
+    const { score, level, reasons } = Interest.score(visits);
+    if (level !== 'High') return;
+    await db(sa, 'PATCH', `/visits/${visit.id}?updateMask.fieldPaths=alerted&currentDocument.exists=true`, fields({ alerted: Date.now() }));
+    const code = visits.map(v => v.campaign).find(c => Interest.LINK.test(c));
+    const link = code ? await db(sa, 'GET', `/links/${code}`).then(row, () => null) : null;
+    const who = link ? `your link for ${link.label}` : Interest.networkKind(visit) === 'organisation' ? visit.org : [visit.city, visit.country].filter(Boolean).join(', ') || 'unknown location';
+    const message = [`Someone looks interested in your resume (${score}/100)`, `From: ${who}`, '', ...reasons.filter(r => r.points > 0).map(r => `• ${r.text}`)].join('\n');
+    const r = await fetch(`https://api.telegram.org/bot${bot}/sendMessage`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ chat_id: chat, text: message }) });
+    if (!r.ok) throw new Error(`Telegram HTTP ${r.status}`);
+}
+
+/* ── Admin only ──────────────────────────────────────────── */
+async function admin(req, res) {
     const idToken = (req.headers.authorization || '').replace(/^Bearer /, '');
     if (!idToken) return res.status(401).json({ error: 'Not signed in' });
     const who = await fetch(`https://identitytoolkit.googleapis.com/v1/accounts:lookup?key=${API_KEY}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ idToken }) });
     if (!who.ok || (await who.json()).users?.[0]?.email !== ADMIN_EMAIL) return res.status(401).json({ error: 'Not signed in' });
     const sa = account();
     if (!sa) return res.status(501).json({ error: 'FIREBASE_SERVICE_ACCOUNT is not set in Vercel' });
-    const days = Math.min(KEEP_DAYS, Math.max(1, Number(new URL(req.url, 'http://x').searchParams.get('days')) || 7));
-    await deleteOld(sa);
-    const found = await db(sa, 'POST', ':runQuery', { structuredQuery: { from: [{ collectionId: 'visits' }], where: byTime('GREATER_THAN_OR_EQUAL', new Date(Date.now() - days * DAY)), orderBy: [{ field: { fieldPath: 'at' }, direction: 'DESCENDING' }], limit: MAX_ROWS } });
-    const visits = found.filter(x => x.document).map(x => Object.fromEntries(Object.entries(x.document.fields).map(([k, v]) => [k, decode(v)])));
-    return res.status(200).json({ visits, capped: visits.length === MAX_ROWS });
+    const params = new URL(req.url, 'http://x').searchParams;
+
+    if (req.method === 'PUT') {
+        const label = text((typeof req.body === 'string' ? JSON.parse(req.body) : req.body)?.label, 80);
+        if (!label) return res.status(400).json({ error: 'Type a name for the link' });
+        const pick = (chars, n) => Array.from({ length: n }, () => chars[crypto.randomInt(chars.length)]).join('');
+        const code = pick('abcdefghjkmnpqrstuvwxyz', 4) + pick('23456789', 2); // matches Interest.LINK
+        return res.status(200).json({ link: row(await db(sa, 'POST', `/links?documentId=${code}`, fields({ label, made: new Date() }))) });
+    }
+    if (req.method === 'DELETE') {
+        const code = params.get('link') || '';
+        if (!Interest.LINK.test(code)) return res.status(400).json({ error: 'Unknown link' });
+        await db(sa, 'DELETE', `/links/${code}`);
+        return res.status(200).json({ ok: true });
+    }
+
+    const now = new Date(), since = new Date(params.get('since') || NaN);
+    // The open dashboard asks for changes every few seconds. Reading only those stays inside Firestore's free quota.
+    if (!isNaN(since)) return res.status(200).json({ now, visits: await query(sa, { where: where('seen', 'GREATER_THAN_OR_EQUAL', since), limit: 300 }) });
+    const days = Math.min(KEEP_DAYS, Math.max(1, Number(params.get('days')) || 7));
+    const [visits, links] = await Promise.all([
+        query(sa, { where: where('at', 'GREATER_THAN_OR_EQUAL', new Date(Date.now() - days * DAY)), orderBy: [{ field: { fieldPath: 'at' }, direction: 'DESCENDING' }], limit: MAX_ROWS }),
+        db(sa, 'GET', '/links?pageSize=300'),
+        deleteOld(sa),
+    ]);
+    return res.status(200).json({ now, visits, links: (links.documents || []).map(row), capped: visits.length === MAX_ROWS });
 }
 
 module.exports = async (req, res) => {
     res.setHeader('Cache-Control', 'no-store');
     try {
         if (req.method === 'POST') return await record(req, res);
-        if (req.method === 'GET') return await list(req, res);
+        if (['GET', 'PUT', 'DELETE'].includes(req.method)) return await admin(req, res);
         return res.status(405).end();
     } catch (e) {
         console.error('[visits]', e.message);

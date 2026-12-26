@@ -346,6 +346,7 @@
 
         const question = userText.trim();
         if (!question) return;
+        window.dispatchEvent(new Event('chat-question')); // visit.js counts it, without the text
 
         // Clear input field and starter suggestions
         const input = document.getElementById('chat-input');

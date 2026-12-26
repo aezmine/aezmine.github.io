@@ -208,7 +208,7 @@ writeFileSync(file('resume.html'), read('scripts/resume-template.html')
         nameHtml: `<b>${esc(firstName)}</b> ${esc(rest.join(' '))}`,
         title: esc(r.title),
         photo: esc(r.photo),
-        contact: each(['phone', 'email', 'linkedin', 'github', 'website', 'location'], k => `<p>${svg(k)}<span>${LINKS[k]}</span></p>`),
+        contact: each(['phone', 'email', 'linkedin', 'github', 'website', 'location'], k => `<p>${svg(k)}<span>${k === 'website' ? LINKS[k].replace(url(c.website), '$&/?ref=pdf') : LINKS[k]}</span></p>`), // the dashboard shows who came from the PDF
         education: each(r.education, e => `<div class="edu"><h3>${esc(e.school)}</h3><p class="when">${esc(e.date)}</p><p>${esc(e.degree)}</p>${e.cgpa ? `<p><b>CGPA: ${esc(e.cgpa)}</b></p>` : ''}</div>`),
         skills: each(r.skills, g => `<p><b>${esc(g.group)}:</b> ${esc(g.items.join(', '))}</p>`),
         languages: lis(r.languages),
