@@ -73,3 +73,51 @@ input:focus, textarea:focus, .chips:focus-within { outline: none; border-color: 
 }
 
 .loading { margin: 20vh auto 0; padding: 0 1.25rem; text-align: center; color: var(--text-secondary); }
+
+/* Visitors dashboard */
+.sections .section-link:last-child { margin-top: var(--space-3); box-shadow: 0 -9px 0 -8px var(--border-dark); }
+.visitors-head, .table-head { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); margin-bottom: var(--space-5); }
+.visitors-head h1, .table-head h2 { margin: 0; flex: 1; }
+select { font: 500 0.85rem var(--font-sans); padding: 0.45rem 0.6rem; border: 1px solid var(--border-dark); border-radius: var(--radius-sm); background: var(--white); color: var(--text-primary); }
+.table-head { margin-bottom: var(--space-2); }
+.table-head input { width: 230px; padding: 0.4rem 0.7rem; font-size: 0.85rem; }
+.tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-3); }
+.tile { padding: var(--space-4); border: 1px solid var(--border); border-radius: var(--radius-sm); }
+.tile-label { display: block; font-size: 0.8rem; color: var(--text-secondary); }
+.tile strong { font-size: 1.6rem; font-weight: 600; line-height: 1.3; }
+.viz { margin-top: var(--space-6); min-width: 0; }
+.viz h2 { font-size: 0.95rem; font-weight: 600; margin-bottom: var(--space-3); }
+.chart { display: flex; gap: 8px; height: 180px; }
+.y { display: flex; flex-direction: column; justify-content: space-between; margin: -0.6em 0; font-size: 0.75rem; line-height: 1.2; text-align: right; color: var(--text-secondary); min-width: 1.6rem; }
+.plot { position: relative; flex: 1; display: flex; border-bottom: 1px solid var(--border-dark); background: linear-gradient(var(--border), var(--border)) 0 0 / 100% 1px no-repeat, linear-gradient(var(--border), var(--border)) 0 50% / 100% 1px no-repeat; }
+.col { flex: 1; min-width: 0; display: flex; align-items: flex-end; justify-content: center; padding: 0 1px; }
+.bar-fill { width: 100%; max-width: 24px; background: var(--accent); border-radius: 4px 4px 0 0; }
+.col:hover .bar-fill, .col:focus .bar-fill { background: var(--accent-hover); }
+.tip { position: absolute; top: -8px; transform: translate(-50%, -100%); padding: 6px 10px; font-size: 0.8rem; line-height: 1.4; white-space: nowrap; background: var(--white); border: 1px solid var(--border-dark); border-radius: var(--radius-sm); box-shadow: var(--shadow-md); pointer-events: none; }
+.tip strong, .tip span { display: block; }
+.tip span { color: var(--text-secondary); }
+.x { display: flex; justify-content: space-between; margin: 6px 0 0 calc(1.6rem + 8px); font-size: 0.75rem; color: var(--text-secondary); }
+.rankings { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); column-gap: var(--space-6); }
+.rank { display: grid; grid-template-columns: minmax(0, 1fr) auto; font-size: 0.85rem; margin-bottom: 8px; }
+.rank-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rank-n { font-variant-numeric: tabular-nums; color: var(--text-secondary); }
+.rank-bar { grid-column: 1 / -1; height: 6px; }
+.rank-bar span { display: block; height: 100%; min-width: 2px; background: var(--accent); border-radius: 0 4px 4px 0; }
+.table-wrap { overflow-x: auto; margin: var(--space-3) 0; }
+table { width: 100%; border-collapse: collapse; font-size: 0.82rem; line-height: 1.45; }
+th { text-align: left; font-weight: 600; color: var(--text-secondary); white-space: nowrap; }
+th, td { padding: 8px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
+.visit { cursor: pointer; }
+.visit:hover { background: var(--surface-alt); }
+.visit td > span, .visit small { display: block; max-width: 190px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.visit small { color: var(--text-secondary); font-size: 0.75rem; }
+.row-toggle { font: inherit; color: var(--accent); background: none; border: 0; padding: 0; white-space: nowrap; cursor: pointer; }
+.detail { background: var(--surface-alt); }
+.detail dl { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: var(--space-3) var(--space-5); }
+.detail dt { font-size: 0.75rem; color: var(--text-secondary); }
+.detail dd { overflow-wrap: anywhere; }
+@media (max-width: 760px) {
+    .tiles { grid-template-columns: repeat(2, 1fr); }
+    .sections .section-link:last-child { margin-top: 0; box-shadow: none; }
+    .table-head input { width: 100%; order: 3; }
+}

@@ -44,6 +44,7 @@
             opt('maxBulletsPerProject', 'Points shown per project', 'number', { hint: 'Lower these if the PDF grows past one page.' }),
             opt('references', 'References', 'list', { noun: 'reference', name: x => x.name, meta: x => x.detail, fields: [f('name', 'Name'), opt('detail', 'Organisation'), opt('link', 'Link')] })] },
     ];
+    SECTIONS.push({ title: 'Visitors', fields: [], render: box => window.renderVisitors(box, () => auth.currentUser.getIdToken()) });
     const isArray = type => ['tags', 'rows', 'list'].includes(type);
     const blank = fields => Object.fromEntries(fields.map(x => [x.key, isArray(x.type) ? [] : '']));
 
@@ -183,7 +184,8 @@
         current = i;
         const s = SECTIONS[i];
         const obj = s.path ? (data[s.path] ??= {}) : data;
-        $('form').replaceChildren(el('h1', { textContent: s.title }), ...s.fields.map(x => field(x, obj)));
+        if (s.render) s.render($('form'));
+        else $('form').replaceChildren(el('h1', { textContent: s.title }), ...s.fields.map(x => field(x, obj)));
         $('form').querySelectorAll('textarea').forEach(grow);
         $('sections').replaceChildren(...SECTIONS.map((x, k) => {
             const b = button(x.title, () => { show(k); scrollTo(0, 0); }, 'section-link');
@@ -332,6 +334,8 @@
         $('loading').hidden = true;
         $('login').hidden = ok;
         $('editor').hidden = $('actions').hidden = !ok;
+        // Your own visits from this browser are not counted
+        if (ok) try { localStorage.setItem('skipAnalytics', '1'); } catch { /* storage blocked */ }
         if (ok) load().catch(e => { status('Could not load', 'bad'); toast(e.message); });
         else { data = null; dirty = leaving = false; $('form').replaceChildren(); $('password').focus(); }
     });
