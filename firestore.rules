@@ -5,10 +5,10 @@ service cloud.firestore {
 
     // ── Portfolio Configuration ──────────────────────────────
     // Public read: Anyone can view your latest resume link & work experience.
-    // Secure write: ONLY authenticated admin (mengcb@gmail.com) can save updates.
+    // Secure write: ONLY authenticated admin (aezmine@gmail.com) can save updates.
     match /portfolio_config/{document} {
       allow read: if true;
-      allow write: if request.auth != null && request.auth.token.email == 'mengcb@gmail.com';
+      allow write: if request.auth != null && request.auth.token.email == 'aezmine@gmail.com';
     }
 
     // ── Default Lock ─────────────────────────────────────────

@@ -8,7 +8,7 @@
 const crypto = require('node:crypto');
 const dns = require('node:dns').promises;
 
-const ADMIN_EMAIL = 'mengcb@gmail.com';
+const ADMIN_EMAIL = 'aezmine@gmail.com';
 const API_KEY = process.env.FIREBASE_API_KEY || 'AIzaSyCiNN_0FVfV5908NNo7XC2DM9u0O6sb2bw';
 const KEEP_DAYS = 90;
 const MAX_ROWS = 2000;

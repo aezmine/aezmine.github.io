@@ -3,7 +3,7 @@
    Sign-in is checked by Firebase; firestore.rules only lets this account write. */
 (function () {
     'use strict';
-    const ADMIN_EMAIL = 'mengcb@gmail.com';
+    const ADMIN_EMAIL = 'aezmine@gmail.com';
     const $ = id => document.getElementById(id);
     if (!window.firebase?.auth || !window.firebase?.firestore) {
         $('loading').textContent = 'Could not reach Firebase. Check your connection or ad blocker, then reload the page.';

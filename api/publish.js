@@ -4,7 +4,7 @@
  * database into the site and PDF. Needs GITHUB_PUBLISH_TOKEN in Vercel: a fine-grained
  * token for this one repository with "Actions: Read and write".
  */
-const ADMIN_EMAIL = 'mengcb@gmail.com';
+const ADMIN_EMAIL = 'aezmine@gmail.com';
 const API_KEY = process.env.FIREBASE_API_KEY || 'AIzaSyCiNN_0FVfV5908NNo7XC2DM9u0O6sb2bw';
 const DISPATCH = 'https://api.github.com/repos/aezmine/aezmine.github.io/actions/workflows/build-resume.yml/dispatches';
 
